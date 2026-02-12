@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BTX | Glomerulopatias — Aula + Quiz Clínico</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1b33;
+      --panel2:#0c1730;
+      --text:#e8f0ff;
+      --muted:#a9b8d6;
+      --line:#223458;
+      --accent:#3aa0ff;
+      --accent2:#7cc6ff;
+      --ok:#2ee59d;
+      --bad:#ff5c7a;
+      --warn:#ffd166;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(58,160,255,.18), transparent 55%),
+                  radial-gradient(900px 600px at 80% 20%, rgba(124,198,255,.10), transparent 50%),
+                  linear-gradient(180deg, #071022 0%, #050b16 100%);
+      color:var(--text);
+    }
+    a{color:var(--accent2); text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 16px 70px}
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:46px; height:46px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(58,160,255,.95), rgba(124,198,255,.35));
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 10px, rgba(255,255,255,0) 10px 20px);
+      transform:rotate(12deg);
+      opacity:.25;
+    }
+    h1{font-size:20px; margin:0}
+    .sub{color:var(--muted); margin-top:4px; font-size:13px; line-height:1.35}
+    .pillrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(15,27,51,.6);
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .pill b{color:var(--text)}
+    .tabs{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin: 14px 0 12px;
+    }
+    .tab{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background: rgba(15,27,51,.55);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:13px;
+      user-select:none;
+      transition:.15s transform, .15s background, .15s border-color;
+    }
+    .tab:hover{transform:translateY(-1px); border-color:#2c4a86}
+    .tab.active{
+      background: linear-gradient(135deg, rgba(58,160,255,.25), rgba(124,198,255,.12));
+      border-color:#2c72ff55;
+      box-shadow: 0 10px 30px rgba(58,160,255,.10);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(15,27,51,.82), rgba(12,23,48,.76));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 10px;
+      border-bottom:1px solid rgba(34,52,88,.7);
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .card .hd h2{margin:0; font-size:15px}
+    .card .bd{padding:14px}
+    .muted{color:var(--muted)}
+    .note{
+      border:1px dashed rgba(124,198,255,.35);
+      background: rgba(58,160,255,.08);
+      padding:10px 12px;
+      border-radius: 14px;
+      color:var(--muted);
+      line-height:1.35;
+      font-size:13px;
+    }
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap}
+    button{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background: rgba(11,18,32,.55);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      transition:.15s transform, .15s border-color, .15s background;
+    }
+    button:hover{transform:translateY(-1px); border-color:#2c4a86}
+    button.primary{
+      border-color:#2c72ff66;
+      background: linear-gradient(135deg, rgba(58,160,255,.32), rgba(124,198,255,.10));
+    }
+    button.good{border-color:rgba(46,229,157,.55); background:rgba(46,229,157,.12)}
+    button.bad{border-color:rgba(255,92,122,.55); background:rgba(255,92,122,.10)}
+    button:disabled{opacity:.55; cursor:not-allowed; transform:none}
+
+    .kpi{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .kpi .box{
+      border:1px solid rgba(34,52,88,.7);
+      background: rgba(5,10,20,.35);
+      border-radius: 16px;
+      padding:10px 12px;
+    }
+    .kpi .box .t{font-size:12px; color:var(--muted)}
+    .kpi .box .v{font-size:18px; font-weight:900; margin-top:2px}
+    .prog{
+      height:10px; border-radius:999px;
+      border:1px solid rgba(34,52,88,.9);
+      background: rgba(5,10,20,.45);
+      overflow:hidden;
+    }
+    .prog > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(58,160,255,.95), rgba(124,198,255,.65));
+      transition: width .25s ease;
+    }
+
+    .accordion{
+      display:flex; flex-direction:column; gap:10px;
+    }
+    details{
+      border:1px solid rgba(34,52,88,.85);
+      border-radius: 16px;
+      background: rgba(5,10,20,.25);
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 12px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      font-weight:900;
+    }
+    summary::-webkit-details-marker{display:none}
+    .tag{
+      font-size:11px;
+      color:var(--muted);
+      border:1px solid rgba(34,52,88,.8);
+      padding:4px 8px;
+      border-radius:999px;
+      background: rgba(15,27,51,.35);
+      white-space:nowrap;
+    }
+    .content{
+      padding:0 12px 12px;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:13px;
+    }
+    .content ul{margin:8px 0 0 18px}
+    .content li{margin:6px 0}
+
+    .qwrap{display:flex; flex-direction:column; gap:10px}
+    .qmeta{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      margin-bottom:6px;
+    }
+    .qmeta .left{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    select, input[type="search"]{
+      border:1px solid rgba(34,52,88,.9);
+      background: rgba(5,10,20,.35);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      outline:none;
+      min-width: 200px;
+    }
+    input[type="search"]{min-width: 260px}
+    .qcard{
+      border:1px solid rgba(34,52,88,.85);
+      background: rgba(5,10,20,.35);
+      border-radius: 18px;
+      padding:12px;
+    }
+    .qtitle{
+      font-weight:950;
+      margin:0 0 8px;
+      font-size:14px;
+    }
+    .stem{color:var(--muted); line-height:1.45; font-size:13px}
+    .optlist{display:grid; gap:8px; margin-top:10px}
+    .opt{
+      border:1px solid rgba(34,52,88,.9);
+      background: rgba(15,27,51,.32);
+      padding:10px 10px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition:.12s transform, .12s border-color, .12s background;
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .opt:hover{transform:translateY(-1px); border-color:#2c4a86}
+    .opt .letter{
+      width:28px; height:28px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      border:1px solid rgba(34,52,88,.9);
+      background: rgba(5,10,20,.35);
+      color:var(--accent2);
+      font-weight:950;
+      flex:0 0 auto;
+      font-family: var(--mono);
+    }
+    .opt .txt{color:var(--text); font-size:13px; line-height:1.35}
+    .opt.disabled{cursor:not-allowed; opacity:.78; transform:none}
+    .opt.correct{border-color: rgba(46,229,157,.65); background: rgba(46,229,157,.12)}
+    .opt.wrong{border-color: rgba(255,92,122,.65); background: rgba(255,92,122,.10)}
+    .feedback{
+      margin-top:10px;
+      border-radius: 16px;
+      padding:10px 12px;
+      border:1px solid rgba(34,52,88,.85);
+      background: rgba(15,27,51,.25);
+      color:var(--muted);
+      line-height:1.45;
+      font-size:13px;
+    }
+    .feedback .big{
+      font-weight:950; color:var(--text); margin-bottom:6px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px; display:inline-block;
+      background: var(--warn);
+      box-shadow: 0 0 0 4px rgba(255,209,102,.10);
+    }
+    .dot.ok{background: var(--ok); box-shadow: 0 0 0 4px rgba(46,229,157,.10)}
+    .dot.bad{background: var(--bad); box-shadow: 0 0 0 4px rgba(255,92,122,.10)}
+    .mini{
+      margin-top:8px;
+      border-top:1px solid rgba(34,52,88,.65);
+      padding-top:8px;
+      color:var(--muted);
+    }
+    .mini b{color:var(--text)}
+    .ref{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(169,184,214,.92);
+    }
+    .ref code{font-family:var(--mono); font-size:11px; color:rgba(232,240,255,.9)}
+    .footerbar{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      background: rgba(5,10,20,.72);
+      border-top:1px solid rgba(34,52,88,.8);
+      backdrop-filter: blur(10px);
+      padding:10px 12px;
+      z-index:999;
+    }
+    .footerbar .inner{
+      max-width:1100px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .tiny{font-size:12px; color:var(--muted)}
+    .hide{display:none !important}
+
+    /* Print */
+    @media print{
+      body{background:white; color:black}
+      .footerbar, .tabs, .btnrow, .qmeta, header .pillrow {display:none !important}
+      .card{box-shadow:none; border-color:#ddd; background:white}
+      .logo{display:none}
+      .muted, .note, .content, .stem, .feedback, .tiny {color:#222}
+      a{color:#000; text-decoration:underline}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Glomerulopatias — <span style="color:var(--accent2)">Aula</span> + <span style="color:var(--accent2)">Quiz Clínico</span></h1>
+          <div class="sub">
+            Duas frentes no mesmo HTML: (1) revisão prática “do plantão à prova”, (2) quiz com casos clínicos, exames e conduta.
+          </div>
+        </div>
+      </div>
+      <div class="pillrow">
+        <div class="pill"><b>Modo</b>: offline / 1 arquivo</div>
+        <div class="pill"><b>Foco</b>: diagnóstico + conduta</div>
+        <div class="pill"><b>Exames</b>: urina, complemento, sorologias, biópsia</div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="aula">📘 Frente 1 — Aula & Algoritmos</div>
+      <div class="tab" data-tab="quiz">🧠 Frente 2 — Quiz de Casos</div>
+    </div>
+
+    <!-- AULA -->
+    <section id="tab-aula">
+      <div class="grid">
+        <div class="card">
+          <div class="hd">
+            <h2>Mapa mental turbo: como pensar glomerulopatia</h2>
+            <div class="btnrow">
+              <button class="primary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="note">
+              <b>Nota rápida (educacional):</b> isso aqui é material de estudo. Condutas reais dependem do contexto (pressão, creatinina, potássio, volume, gravidez, infecção ativa, comorbidades).
+              Na dúvida, <b>nefro</b> e <b>biópsia</b> entram cedo.
+            </div>
+
+            <div class="accordion" style="margin-top:12px">
+              <details open>
+                <summary>
+                  1) Síndrome nefrítica vs nefrótica (o “cheiro” do caso)
+                  <span class="tag">triagem</span>
+                </summary>
+                <div class="content">
+                  <ul>
+                    <li><b>Nefrítica</b>: hematúria (dismórfica), cilindros hemáticos, HAS, oligúria, edema, azotemia. Pode ter <b>hipocomplementemia</b> dependendo da causa.</li>
+                    <li><b>Nefrótica</b>: proteinúria pesada (geralmente &gt; 3,5 g/dia), hipoalbuminemia, edema importante, hiperlipidemia, cilindros gordurosos. Trombose e infecção sobem o risco.</li>
+                    <li><b>Exame chave</b>: EAS (hemácias dismórficas? cilindros?), relação albumina/creatinina (ACR) ou proteína/creatinina, creatinina/ureia, eletrólitos, albumina, lipidograma.</li>
+                    <li><b>Quando correr</b>: queda rápida de TFG, oligúria/anasarca, hipertensão grave, hipercalemia, dispneia/edema agudo de pulmão, hemoptise (síndrome pulmão-rim).</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  2) Pacote de exames “padrão ouro” pra glomerulopatia
+                  <span class="tag">exames</span>
+                </summary>
+                <div class="content">
+                  <ul>
+                    <li><b>Laboratório</b>: EAS + sedimento (cilindros), ACR/PCR urinária, creatinina/eTFG, ureia, K/Na/HCO₃⁻, albumina, hemograma, perfil lipídico.</li>
+                    <li><b>Imunologia</b>: C3/C4, ANA/anti-dsDNA (lúpus), ANCA, anti-GBM, ASLO/anti-DNAse B (pós-estrepto), sorologias (HBV, HCV, HIV), crioglobulinas se suspeita.</li>
+                    <li><b>Imagem</b>: USG renal (tamanho/obstrução), doppler se suspeita vascular; imagem é mais pra descartar pós-renal e ver cronicidade (rim pequeno).</li>
+                    <li><b>Biópsia renal</b>: quando há proteinúria importante, hematúria glomerular persistente, TFG caindo, síndrome nefrótica no adulto sem causa óbvia, suspeita de GN rapidamente progressiva, lúpus com atividade renal, etc.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  3) Tratamento “de base” (quase sempre entra)
+                  <span class="tag">suporte</span>
+                </summary>
+                <div class="content">
+                  <ul>
+                    <li><b>Controle pressórico</b>: alvo geralmente &lt;130/80 se proteinúria. Preferir <b>IECA/BRA</b> (reduz proteinúria), com monitorização de creatinina e potássio.</li>
+                    <li><b>Edema</b>: restrição de sal + diurético de alça (ex.: furosemida). Em nefrótica grave, pode precisar dose maior/associação (tiazídico) sob acompanhamento.</li>
+                    <li><b>Proteinúria</b>: IECA/BRA, e em alguns cenários considerar iSGLT2 (se DM/DRC com critérios), dieta proteica adequada (sem “inventar moda”).</li>
+                    <li><b>Dislipidemia</b> na nefrótica: estatina conforme risco.</li>
+                    <li><b>Trombose</b> (nefrótica): risco sobe quando albumina muito baixa, membranosa, imobilização etc. Anticoagulação é decisão individual (nefro).</li>
+                    <li><b>Evitar nefrotóxicos</b>: AINE, contraste sem necessidade, aminoglicosídeo… e ajustar dose pela TFG.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  4) Pistas clássicas por entidade (o “se eu fosse banca…”)
+                  <span class="tag">diagnóstico</span>
+                </summary>
+                <div class="content">
+                  <ul>
+                    <li><b>Lesão mínima</b>: criança com nefrótica “pura”, complemento normal, responde a corticoide.</li>
+                    <li><b>GESF</b>: nefrótica (adulto, obesidade, HIV, redução massa renal), pode ser resistente a esteroide.</li>
+                    <li><b>Membranosa</b>: adulto, nefrótica, risco trombótico; anti-PLA2R pode ajudar.</li>
+                    <li><b>IgA</b>: hematúria “colada” em IVAS (sinusite/faringite), complemento normal.</li>
+                    <li><b>Pós-estrepto</b>: nefrítica após 1–3 semanas (faringite) ou 3–6 semanas (pele), <b>C3 baixo</b>.</li>
+                    <li><b>RPGN / pulmão-rim</b>: queda rápida da TFG, cilindros hemáticos, pode ter hemoptise. Pensa em <b>ANCA</b> / <b>anti-GBM</b>.</li>
+                    <li><b>Lúpus</b>: proteinúria/hematúria + <b>C3/C4 baixos</b> + anti-dsDNA alto; biópsia define classe e terapia.</li>
+                    <li><b>MPGN/C3 glomerulopatia</b>: complemento baixo, pode associar a HCV/crioglo.</li>
+                    <li><b>Diabética</b>: albuminúria progressiva + retinopatia; biópsia se “atípico”.</li>
+                    <li><b>Amiloidose</b>: nefrótica + macroglossia/púrpura/IC; investigar cadeias leves.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="ref">
+              Referências de estudo (gerais): <code>KDIGO Glomerular Diseases</code>, <code>UpToDate / Nefrologia clínica</code>, diretrizes nacionais quando aplicável.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <h2>Checklist “antes de sair prescrevendo”</h2>
+            <div class="pill">⚠️ segurança</div>
+          </div>
+          <div class="bd">
+            <div class="note">
+              Em glomerulopatia, o erro clássico é tratar “no escuro” com imunossupressor em paciente com <b>infecção ativa</b> ou sem estratificar gravidade.
+            </div>
+            <div class="accordion" style="margin-top:10px">
+              <details open>
+                <summary>Red flags que mudam o jogo <span class="tag">urgência</span></summary>
+                <div class="content">
+                  <ul>
+                    <li>Creatinina subindo rápido / oligúria / anúria.</li>
+                    <li>HAS grave, encefalopatia, edema agudo de pulmão.</li>
+                    <li>Hipercalemia, acidose, uremia sintomática.</li>
+                    <li>Hemoptise (pulmão-rim) → ANCA/anti-GBM e conduta rápida.</li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>O que costuma ser “suporte” e o que é “imuno” <span class="tag">conduta</span></summary>
+                <div class="content">
+                  <ul>
+                    <li><b>Suporte</b>: IECA/BRA (proteinúria), controle PA, diurético p/ edema, estatina, vacina/risco infeccioso, evitar nefrotóxicos.</li>
+                    <li><b>Imunossupressão</b>: costuma depender de biópsia (lúpus, membranosa de alto risco, GESF primária, vasculites, anti-GBM etc.).</li>
+                    <li><b>Antibiótico</b>: não “cura GN” em geral; entra quando há infecção associada (ex.: GN pós-estrepto: tratar foco e complicações).</li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>Exames que “selam” o diagnóstico <span class="tag">prova</span></summary>
+                <div class="content">
+                  <ul>
+                    <li><b>Complemento baixo</b>: pós-estrepto, lúpus, MPGN/C3.</li>
+                    <li><b>Complemento normal</b>: IgA, lesão mínima, GESF, membranosa (em geral).</li>
+                    <li><b>Anti-GBM</b> / <b>ANCA</b>: RPGN/vasculite → urgência.</li>
+                    <li><b>Biópsia</b>: define padrão e guia tratamento de verdade.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="kpi">
+              <div class="box">
+                <div class="t">Dica de ouro</div>
+                <div class="v">EAS + sedimento</div>
+              </div>
+              <div class="box">
+                <div class="t">Definição de gravidade</div>
+                <div class="v">TFG caindo</div>
+              </div>
+            </div>
+
+            <div class="ref">
+              Atalho mental: <code>“EAS manda, complemento direciona, biópsia decide.”</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="tab-quiz" class="hide">
+      <div class="grid">
+        <div class="card">
+          <div class="hd">
+            <h2>Quiz clínico de glomerulopatias</h2>
+            <div class="btnrow">
+              <button class="primary" id="btnStart">▶️ Começar / Reiniciar</button>
+              <button id="btnPrev">⬅️ Anterior</button>
+              <button id="btnNext">Próxima ➡️</button>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="qmeta">
+              <div class="left">
+                <select id="filterTopic" title="Filtrar por tema"></select>
+                <input id="searchBox" type="search" placeholder="Buscar: IgA, C3 baixo, PLA2R, ANCA..." />
+              </div>
+              <div class="pill"><b>Embaralhar</b>: <input id="shuffleToggle" type="checkbox" style="vertical-align:middle" /></div>
+            </div>
+
+            <div class="prog" aria-label="Progresso"><div id="bar"></div></div>
+
+            <div class="qwrap" style="margin-top:12px">
+              <div class="qcard" id="qcard">
+                <div class="qtitle" id="qtitle">Clique em “Começar”</div>
+                <div class="stem" id="qstem"></div>
+                <div class="optlist" id="optlist"></div>
+                <div class="feedback hide" id="feedback"></div>
+              </div>
+            </div>
+
+            <div class="ref">
+              <b>Como usar:</b> escolha uma alternativa. A correção vira uma <b>mini-aula</b> (diagnóstico, exames e tratamento/conduta).
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <h2>Painel do desempenho</h2>
+            <div class="pill">📊 ao vivo</div>
+          </div>
+          <div class="bd">
+            <div class="note">
+              Aqui é pra você sentir o “ritmo de prova”: acerto, erro, revisão e repetição. Se você errar, ótimo — virou assunto pra fixar.
+            </div>
+
+            <div class="kpi">
+              <div class="box">
+                <div class="t">Questão</div>
+                <div class="v" id="kpiQ">—</div>
+              </div>
+              <div class="box">
+                <div class="t">Acertos</div>
+                <div class="v" id="kpiOk">0</div>
+              </div>
+              <div class="box">
+                <div class="t">Erros</div>
+                <div class="v" id="kpiBad">0</div>
+              </div>
+              <div class="box">
+                <div class="t">Pontuação</div>
+                <div class="v" id="kpiScore">0%</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="btnrow">
+              <button id="btnReveal">👀 Mostrar gabarito (da atual)</button>
+              <button id="btnResetStats">🧼 Zerar estatísticas</button>
+              <button onclick="window.print()">🖨️ Imprimir / PDF</button>
+            </div>
+
+            <div class="ref" style="margin-top:12px">
+              <b>Regra do jogo:</b> as alternativas são <b>embaralhadas</b> na tela, então não fica aquela sequência “tudo B” (do jeito que a banca ama sacanear 😄).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footerbar">
+    <div class="inner">
+      <div class="tiny">BTX • Glomerulopatias (Aula + Quiz) • Offline • Atual: <span id="now"></span></div>
+      <div class="btnrow">
+        <button class="primary" id="btnGoAula">📘 Aula</button>
+        <button class="primary" id="btnGoQuiz">🧠 Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========= util =========
+    const $ = (id) => document.getElementById(id);
+    const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
+    const shuffle = (arr) => {
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    };
+    const uniq = (arr)=>Array.from(new Set(arr));
+    const pct = (num,den)=> den<=0 ? 0 : Math.round((num/den)*100);
+
+    // ========= tabs =========
+    const tabs = document.querySelectorAll(".tab");
+    function setTab(name){
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.tab===name));
+      $("tab-aula").classList.toggle("hide", name!=="aula");
+      $("tab-quiz").classList.toggle("hide", name!=="quiz");
+    }
+    tabs.forEach(t => t.addEventListener("click", ()=>setTab(t.dataset.tab)));
+    $("btnGoAula").onclick = ()=>setTab("aula");
+    $("btnGoQuiz").onclick = ()=>setTab("quiz");
+
+    // ========= question bank =========
+    /**
+     * Observação: doses aqui são “clássicas” de estudo (prova) e NÃO substituem prescrição real.
+     * Em prática: ajustar por TFG, idade, comorbidades, protocolo local e nefrologia.
+     */
+    const BANK = [
+      {
+        id:"MCD1",
+        topic:"Lesão mínima (MCD)",
+        level:"Fácil",
+        stem:`Criança de 6 anos chega com edema palpebral matinal há 5 dias, anasarca leve, PA normal. EAS: proteinúria 4+, sem hematúria significativa. Albumina 2,0 g/dL. Creatinina normal. C3/C4 normais. Sem sinais de infecção ativa. Qual a conduta inicial MAIS adequada e qual exame é mais útil se o quadro responder como esperado?`,
+        options:[
+          {t:"Iniciar corticoide (síndrome nefrótica provável por lesão mínima) + suporte (sal/diurético conforme edema); se resposta rápida, geralmente não precisa biópsia inicialmente.", why:"MCD em criança com nefrótica “pura” costuma ser sensível a esteroide; biópsia fica pra casos atípicos/sem resposta."},
+          {t:"Solicitar biópsia renal imediatamente em toda criança com síndrome nefrótica.", why:"Biópsia é para atípicos: hematúria importante, HAS/TFG alterada, complemento baixo, ou resistência a esteroide."},
+          {t:"Tratar com antibiótico por 14 dias porque síndrome nefrótica costuma ser pós-infecciosa.", why:"Antibiótico só se houver foco infeccioso; não é tratamento base da nefrótica por MCD."},
+          {t:"Iniciar ciclofosfamida como primeira linha em toda síndrome nefrótica infantil.", why:"Imunossupressores de segunda linha entram em dependência/recidiva frequente, e sempre com nefro."},
+        ],
+        correctTextStartsWith:"Iniciar corticoide",
+        lesson:{
+          title:"Lesão mínima: padrão “prova”",
+          bullets:[
+            "Quadro: síndrome nefrótica (proteinúria pesada, hipoalbuminemia, edema), geralmente sem HAS/hematúria marcante.",
+            "Complemento normal, creatinina geralmente normal no início.",
+            "Conduta inicial (pediatria típica): corticoide + suporte (restrição de sal, diurético se necessário).",
+            "Biópsia: se atípico ou se não responde ao esteroide (resistência).",
+          ],
+          treatment:[
+            "Suporte: IECA/BRA se proteinúria persistente; diurético para edema; vacina/atenção a infecção.",
+            "Esteroide (esquema clássico de estudo): prednisona/prednisolona ~1–2 mg/kg/dia (máx. 60 mg/dia) conforme protocolo; desmame conforme resposta e diretriz.",
+          ],
+          exams:[
+            "EAS + sedimento (para excluir nefrítica), ACR/PCR urinária, albumina, creatinina, eletrólitos.",
+            "C3/C4 normal ajuda a afastar pós-infecciosa/lúpus/MPGN."
+          ]
+        }
+      },
+
+      {
+        id:"FSGS1",
+        topic:"GESF (FSGS)",
+        level:"Médio",
+        stem:`Homem de 34 anos, obeso, com edema e proteinúria nefrótica. EAS sem cilindros hemáticos. Creatinina 1,6 mg/dL (subiu nos últimos 6 meses). C3/C4 normais. HIV negativo. Qual a próxima melhor estratégia para fechar diagnóstico e orientar tratamento?`,
+        options:[
+          {t:"Fazer biópsia renal para diferenciar GESF primária vs secundária e guiar imunossupressão.", why:"GESF tem causas secundárias (obesidade, hiperfiltração etc.) em que imunossupressor pode não ser a melhor ideia."},
+          {t:"Iniciar pulsoterapia com metilprednisolona sem necessidade de biópsia.", why:"Imunossupressão “no escuro” é armadilha; biópsia costuma ser necessária no adulto."},
+          {t:"Solicitar apenas ultrassom renal; se normal, tratar como lesão mínima.", why:"USG não define padrão glomerular; adulto com nefrótica geralmente precisa biópsia."},
+          {t:"Anticoagular imediatamente todos os pacientes com proteinúria nefrótica.", why:"Risco trombótico existe, mas anticoagulação é individual (albumina, tipo de GN, risco de sangramento)."},
+        ],
+        correctTextStartsWith:"Fazer biópsia renal",
+        lesson:{
+          title:"GESF: primária vs secundária importa MUITO",
+          bullets:[
+            "GESF pode ser primária (podocitopatia) ou secundária (obesidade, hiperfiltração, refluxo, rim único, drogas, HIVAN etc.).",
+            "Em adulto com síndrome nefrótica, biópsia costuma ser passo chave.",
+            "Suporte (PA/proteinúria) é base sempre; imunossupressão depende do fenótipo/biópsia e risco."
+          ],
+          treatment:[
+            "Base: IECA/BRA + controle pressórico + reduzir proteinúria; manejo do peso e comorbidades.",
+            "Se primária e alto risco: corticoide e/ou calcineurínico em protocolos específicos (nefro).",
+          ],
+          exams:[
+            "USG renal para tamanho/obstrução (apoio), mas diagnóstico é histológico.",
+            "Pesquisar causas secundárias: HIV, drogas, história de redução de massa renal, obesidade, etc."
+          ]
+        }
+      },
+
+      {
+        id:"MN1",
+        topic:"Nefropatia membranosa",
+        level:"Médio",
+        stem:`Homem de 52 anos com síndrome nefrótica (edema importante, albumina 1,9 g/dL, proteinúria 8 g/dia). PA 138/86. Creatinina normal. Sem hematúria significativa. C3/C4 normais. Qual exame “direcionador” ajuda a sugerir membranosa primária e qual complicação você fica mais ligado?`,
+        options:[
+          {t:"Dosar anti-PLA2R (ou anti-THSD7A em alguns casos) e vigiar trombose venosa/TEP.", why:"Membranosa primária frequentemente tem autoanticorpos (PLA2R) e risco trombótico alto com hipoalbuminemia."},
+          {t:"Dosar ASLO e focar em febre reumática associada.", why:"ASLO é pista para pós-estrepto, não membranosa."},
+          {t:"Dosar ANCA e tratar como vasculite rapidamente progressiva.", why:"Membranosa não costuma cursar com RPGN; ANCA entra quando há nefrítica/TFG caindo rápido."},
+          {t:"Complemento baixo confirma membranosa.", why:"Em geral o complemento é normal na membranosa primária."},
+        ],
+        correctTextStartsWith:"Dosar anti-PLA2R",
+        lesson:{
+          title:"Membranosa: nefrótica do adulto + risco trombótico",
+          bullets:[
+            "Quadro típico: síndrome nefrótica em adulto, complemento geralmente normal.",
+            "Anti-PLA2R positivo sugere forma primária (não exclui secundária, mas ajuda).",
+            "Sempre investigar causas secundárias: neoplasias, HBV, lúpus, drogas."
+          ],
+          treatment:[
+            "Suporte: IECA/BRA, controle PA, diuréticos, estatina conforme risco.",
+            "Imunossupressão depende de risco (proteinúria persistente alta, queda de TFG etc.) e avaliação nefro."
+          ],
+          exams:[
+            "Anti-PLA2R; sorologias (HBV/HCV/HIV), autoimunes (ANA), rastreio oncológico conforme idade/risco.",
+            "Biópsia confirma padrão quando necessário."
+          ]
+        }
+      },
+
+      {
+        id:"IGA1",
+        topic:"Nefropatia por IgA",
+        level:"Médio",
+        stem:`Homem de 23 anos relata episódios repetidos de urina “cor de coca-cola” que aparecem 1–2 dias após faringite. PA 126/78. Creatinina normal. C3/C4 normais. EAS: hematúria com hemácias dismórficas, proteinúria leve/moderada. Qual é a melhor conduta inicial e qual exame confirma se houver dúvida/gravidade?`,
+        options:[
+          {t:"Medidas de suporte (controle PA, IECA/BRA se proteinúria) e biópsia se proteinúria importante/queda de TFG.", why:"IgA muitas vezes é manejada inicialmente com suporte; biópsia define risco e necessidade de terapia adicional."},
+          {t:"Antibiótico prolongado para prevenir recorrência de hematúria.", why:"Antibiótico não previne IgA; tratar infecção quando presente, mas a glomerulopatia é imune."},
+          {t:"Complemento baixo confirma IgA e indica pulsoterapia imediata.", why:"IgA costuma ter complemento normal; imunossupressão não é automática."},
+          {t:"Plasmaférese é primeira linha em todo episódio de hematúria macroscópica.", why:"Plasmaférese é para cenários específicos (ex.: anti-GBM), não rotina de IgA."},
+        ],
+        correctTextStartsWith:"Medidas de suporte",
+        lesson:{
+          title:"IgA: “sinusite hoje, hematúria amanhã”",
+          bullets:[
+            "Dica de prova: hematúria aparece junto/colada à IVAS (1–2 dias).",
+            "Complemento costuma ser normal.",
+            "Risco/prognóstico depende de proteinúria sustentada e queda de TFG."
+          ],
+          treatment:[
+            "Base: IECA/BRA se proteinúria, controle PA, medidas renoprotetoras.",
+            "Imuno (corticoide) só em subgrupos selecionados (nefro + biópsia + risco)."
+          ],
+          exams:[
+            "EAS com hemácias dismórficas e cilindros hemáticos pode aparecer.",
+            "Biópsia renal quando há proteinúria significativa, TFG caindo ou dúvida diagnóstica."
+          ]
+        }
+      },
+
+      {
+        id:"PSGN1",
+        topic:"GN pós-estreptocócica",
+        level:"Médio",
+        stem:`Menino de 10 anos chega com edema, PA elevada, oligúria e urina escura 2 semanas após amigdalite. EAS: hematúria + cilindros hemáticos. Creatinina aumentou. C3 baixo e C4 normal. Qual é a conduta mais correta (tratamento) e quais exames sustentam a etiologia?`,
+        options:[
+          {t:"Tratamento de suporte (controle de volume/PA com diurético, restrição de sal; tratar foco estreptocócico se presente) + evidência com ASLO/anti-DNAse B e complemento baixo.", why:"PSGN é geralmente autolimitada; suporte domina e complemento (C3) cai e depois recupera."},
+          {t:"Imunossupressão agressiva imediata (ciclofosfamida) porque toda nefrítica é vasculite.", why:"PSGN não é vasculite ANCA; imunossupressão não é rotina."},
+          {t:"Anticoagulação plena por risco trombótico de síndrome nefrótica.", why:"Aqui é síndrome nefrítica com cilindros hemáticos; anticoagulação não é indicação padrão."},
+          {t:"Solicitar anti-PLA2R para confirmar membranosa.", why:"Quadro e complemento apontam PSGN, não membranosa."},
+        ],
+        correctTextStartsWith:"Tratamento de suporte",
+        lesson:{
+          title:"PSGN: complemento baixo + nefrítica pós-infecção",
+          bullets:[
+            "Clássico: 1–3 semanas pós-faringite ou 3–6 semanas pós-impetigo.",
+            "C3 baixo (via alternativa) e tende a normalizar em semanas.",
+            "Sedimento ativo: cilindros hemáticos."
+          ],
+          treatment:[
+            "Suporte: diurético, restrição de sal, controle pressórico, monitorar função renal/eletrólitos.",
+            "Antibiótico: para erradicar foco estreptocócico se ainda presente e reduzir transmissão (não “cura” a GN)."
+          ],
+          exams:[
+            "ASLO e/ou anti-DNAse B; C3 baixo; EAS com cilindros hemáticos.",
+            "USG renal pode ser normal; biópsia só se curso atípico."
+          ]
+        }
+      },
+
+      {
+        id:"RPGN_ANCA1",
+        topic:"Vasculite ANCA (RPGN / pulmão-rim)",
+        level:"Difícil",
+        stem:`Mulher de 48 anos com fadiga, perda de peso, sinusite de repetição e agora dispneia com hemoptise. Creatinina subiu de 1,0 para 3,2 em 2 semanas. EAS: hematúria + cilindros hemáticos. RX/TC mostra infiltrados compatíveis com hemorragia alveolar. Qual o próximo passo diagnóstico e a conduta geral mais adequada?`,
+        options:[
+          {t:"Dosar ANCA/anti-GBM + iniciar terapia urgente com corticoide em altas doses e imunossupressão conforme protocolo, com nefro/pneumo; considerar plasmaférese em cenários selecionados.", why:"Síndrome pulmão-rim é emergência; investigação (ANCA/anti-GBM) e tratamento rápido salvam rim/vida."},
+          {t:"Tratar apenas com antibiótico para pneumonia e observar 72h.", why:"Hemoptise + RPGN pede ação rápida; atraso pode custar função renal."},
+          {t:"Iniciar IECA/BRA como única terapia para reduzir proteinúria.", why:"Aqui o problema é inflamação agressiva e hemorragia alveolar, não só proteinúria."},
+          {t:"Solicitar anti-PLA2R e tratar como membranosa.", why:"Padrão é nefrítico + queda rápida de TFG + pulmão, nada a ver com membranosa."},
+        ],
+        correctTextStartsWith:"Dosar ANCA/anti-GBM",
+        lesson:{
+          title:"RPGN / pulmão-rim: emergência nefro-pneumo",
+          bullets:[
+            "Queda rápida de TFG + sedimento ativo (cilindros hemáticos) = pensa em RPGN.",
+            "Hemoptise / hemorragia alveolar = síndrome pulmão-rim (ANCA vs anti-GBM).",
+            "Tratamento costuma iniciar rápido, muitas vezes antes da biópsia se instável."
+          ],
+          treatment:[
+            "Geral: corticoide em altas doses + imunossupressor (rituximabe/ciclofosfamida conforme protocolo) sob especialista.",
+            "Plasmaférese: considerada em alguns cenários (ex.: anti-GBM, hemorragia alveolar grave — depende de diretriz e caso)."
+          ],
+          exams:[
+            "ANCA (PR3/MPO), anti-GBM, complemento, função renal, imagem pulmonar.",
+            "Biópsia renal quando possível para confirmar e estratificar."
+          ]
+        }
+      },
+
+      {
+        id:"ANTI_GBM1",
+        topic:"Doença anti-MBG (Goodpasture)",
+        level:"Difícil",
+        stem:`Homem de 28 anos com hemoptise e queda rápida da função renal. EAS: cilindros hemáticos. Complemento normal. Suspeita-se de doença anti-MBG. Qual combinação de exames e tratamento é mais alinhada ao padrão clássico?`,
+        options:[
+          {t:"Dosar anti-GBM e confirmar com biópsia (crescentes + deposição linear) + tratar com corticoide em altas doses + ciclofosfamida/rituximabe conforme protocolo + plasmaférese.", why:"Anti-MBG costuma ter complemento normal e padrão linear na IF; plasmaférese remove anticorpo."},
+          {t:"Dosar ASLO e tratar com diurético apenas.", why:"ASLO aponta pós-estrepto; aqui é pulmão-rim fulminante."},
+          {t:"Dosar anti-PLA2R e anticoagular por risco trombótico.", why:"Não é nefrótica; é RPGN/pulmão-rim."},
+          {t:"Tratar com IECA/BRA e aguardar resposta em 4 semanas.", why:"Atraso em anti-MBG pode levar a DRC irreversível."},
+        ],
+        correctTextStartsWith:"Dosar anti-GBM",
+        lesson:{
+          title:"Anti-MBG: IF linear + plasmaférese",
+          bullets:[
+            "Padrão: síndrome pulmão-rim, evolução rápida.",
+            "Complemento geralmente normal.",
+            "Diagnóstico: anti-GBM + biópsia (crescentes; imunofluorescência linear)."
+          ],
+          treatment:[
+            "Tríade clássica: corticoide altas doses + imunossupressor + plasmaférese (remover anticorpo).",
+            "Urgência real: quanto mais cedo, melhor chance de recuperar função."
+          ],
+          exams:[
+            "Anti-GBM, ANCA (pode coexistir), gasometria/TC em hemorragia alveolar, biópsia."
+          ]
+        }
+      },
+
+      {
+        id:"LUPUS1",
+        topic:"Nefrite lúpica",
+        level:"Difícil",
+        stem:`Mulher de 26 anos com LES conhecido apresenta edema, HAS, hematúria e proteinúria 2,8 g/dia. C3 e C4 baixos, anti-dsDNA alto. Creatinina subiu. Qual é o próximo passo mais importante para guiar tratamento e qual conduta geral é esperada nas formas proliferativas?`,
+        options:[
+          {t:"Biópsia renal para classificar (ISN/RPS) e então indução com corticoide + imunossupressor (ex.: micofenolato ou ciclofosfamida) nas formas proliferativas, além de suporte.", why:"Classe define tratamento; proliferativas pedem indução."},
+          {t:"Tratar como IgA porque tem hematúria, sem necessidade de biópsia.", why:"LES com complemento baixo e dsDNA alto é pista forte; biópsia é mandatória para classe."},
+          {t:"Antibiótico e alta porque proteinúria abaixo de 3,5 g/d.", why:"Nefrite lúpica é grave mesmo sem nefrótica franca; creatinina subindo e complemento baixo preocupam."},
+          {t:"Apenas IECA/BRA e esperar 6 meses.", why:"Suporte é importante, mas formas proliferativas precisam indução rápida."},
+        ],
+        correctTextStartsWith:"Biópsia renal",
+        lesson:{
+          title:"Nefrite lúpica: classe manda no tratamento",
+          bullets:[
+            "Complemento baixo + dsDNA alto + sedimento ativo = atividade renal do LES.",
+            "Biópsia define classe e prognóstico (proliferativa vs membranosa etc.).",
+            "Tratamento tem fases: indução e manutenção."
+          ],
+          treatment:[
+            "Suporte: IECA/BRA (proteinúria/PA), controle de risco cardiovascular, evitar nefrotóxicos.",
+            "Proliferativas (III/IV ± V): indução com corticoide + MMF ou ciclofosfamida conforme protocolo; manutenção com MMF/azatioprina etc. (nefro/reumato)."
+          ],
+          exams:[
+            "C3/C4, anti-dsDNA, EAS/sedimento, PCR/ACR, creatinina; biópsia."
+          ]
+        }
+      },
+
+      {
+        id:"MPGN_C31",
+        topic:"MPGN / C3 glomerulopatia",
+        level:"Difícil",
+        stem:`Paciente de 39 anos com hematúria, proteinúria 1,8 g/dia e creatinina 2,0. C3 baixo persistente e C4 normal. Sem LES. Qual hipótese ganha força e qual investigação complementar faz sentido?`,
+        options:[
+          {t:"C3 glomerulopatia/MPGN mediada por complemento; investigar ativação da via alternativa e causas associadas (HCV, crioglobulinas, monoclonais) e considerar biópsia.", why:"C3 baixo persistente sugere problema de complemento; MPGN tem associações importantes."},
+          {t:"IgA, pois sempre dá C3 baixo persistente.", why:"IgA costuma ter complemento normal."},
+          {t:"Membranosa primária; solicitar anti-PLA2R como único exame.", why:"Membranosa geralmente tem complemento normal e quadro nefrótico."},
+          {t:"PSGN; basta esperar normalizar em 6 meses sem investigar.", why:"PSGN costuma recuperar C3 em semanas; persistência pede outro diagnóstico."},
+        ],
+        correctTextStartsWith:"C3 glomerulopatia/MPGN",
+        lesson:{
+          title:"Quando o C3 fica baixo e NÃO sobe… liga o alerta",
+          bullets:[
+            "C3 baixo persistente = pensa em via alternativa do complemento (C3 glomerulopatia) ou MPGN.",
+            "MPGN pode estar ligado a HCV, crioglobulinemia, gamopatias monoclonais.",
+            "Biópsia costuma ser necessária para fechar padrão e guiar terapia."
+          ],
+          treatment:[
+            "Suporte renal (PA/proteinúria) é base.",
+            "Tratar causa de base quando existir (ex.: HCV). Terapias específicas dependem do subtipo/nefro."
+          ],
+          exams:[
+            "Sorologias (HCV/HBV/HIV), crioglobulinas, eletroforese/imunofixação se suspeita monoclonal, complemento seriado, biópsia."
+          ]
+        }
+      },
+
+      {
+        id:"DN1",
+        topic:"Nefropatia diabética (secundária)",
+        level:"Médio",
+        stem:`Homem de 58 anos, DM2 há 18 anos, retinopatia diabética conhecida. ACR urinária crescente ao longo dos anos, agora em macroalbuminúria, creatinina lentamente subindo. Sem hematúria glomerular. Qual conduta de base é mais alinhada e quando pensar em biópsia?`,
+        options:[
+          {t:"Renoproteção: IECA/BRA, controle glicêmico e pressórico, considerar iSGLT2 se elegível; biópsia se apresentação atípica (hematúria significativa, queda rápida de TFG, ausência de retinopatia, etc.).", why:"Padrão clássico de DN é progressivo e associado a retinopatia; biópsia se foge do roteiro."},
+          {t:"Pulsoterapia com corticoide porque toda proteinúria precisa imunossupressão.", why:"Nefropatia diabética não é doença imune primária; esteroide piora glicemia e risco infeccioso."},
+          {t:"Antibiótico e anti-inflamatório para reduzir inflamação renal.", why:"AINE é nefrotóxico; antibiótico sem infecção não tem papel."},
+          {t:"Plasmaférese para remover albumina urinária.", why:"Plasmaférese não reduz albuminúria por DN."},
+        ],
+        correctTextStartsWith:"Renoproteção: IECA/BRA",
+        lesson:{
+          title:"Diabética: progressiva e “metabólica”",
+          bullets:[
+            "Padrão típico: albuminúria progressiva + retinopatia + queda lenta de TFG.",
+            "Tratamento é renoproteção e controle metabólico.",
+            "Biópsia é para casos atípicos (sinal de outra glomerulopatia junto)."
+          ],
+          treatment:[
+            "IECA/BRA (se tolerado), controle PA e glicemia; iSGLT2 conforme critérios; manejo de risco CV.",
+          ],
+          exams:[
+            "ACR seriada, creatinina/eTFG, sedimento urinário.",
+            "Biópsia se: hematúria glomerular marcante, queda rápida, complemento baixo, etc."
+          ]
+        }
+      },
+
+      {
+        id:"HIVAN1",
+        topic:"HIVAN (associada ao HIV)",
+        level:"Médio",
+        stem:`Homem de 32 anos com HIV sem tratamento regular chega com edema e proteinúria nefrótica, creatinina elevada e rins aumentados ao USG. Qual hipótese e conduta geral são mais coerentes?`,
+        options:[
+          {t:"HIVAN (colapsante tipo GESF); iniciar/otimizar TARV, suporte renal (IECA/BRA se possível) e nefro; biópsia pode confirmar.", why:"HIVAN melhora com controle viral; USG pode mostrar rins grandes e ecogênicos."},
+          {t:"PSGN; tratar com antibiótico e esperar.", why:"PSGN é pós-infecção estrepto, não quadro crônico de HIV com rins grandes."},
+          {t:"Membranosa primária; solicitar anti-PLA2R e anticoagular todos.", why:"HIVAN é mais provável com HIV descompensado e quadro de GESF colapsante."},
+          {t:"IgA; apenas observar.", why:"Nefrótica + creatinina elevada em HIV pede investigação e conduta ativa."},
+        ],
+        correctTextStartsWith:"HIVAN (colapsante tipo GESF)",
+        lesson:{
+          title:"HIVAN: tratar HIV é parte do “tratamento renal”",
+          bullets:[
+            "Quadro: proteinúria pesada, DRC/IRA, rins aumentados no USG (pista).",
+            "Histologia: padrão colapsante (relacionado a GESF).",
+            "TARV é central na melhora do curso."
+          ],
+          treatment:[
+            "TARV otimizada + suporte renal (PA/proteinúria) + nefro.",
+            "Imunossupressão não é primeira linha padrão (caso a caso)."
+          ],
+          exams:[
+            "Carga viral/CD4, EAS/ACR, USG renal, considerar biópsia."
+          ]
+        }
+      },
+
+      {
+        id:"AMY1",
+        topic:"Amiloidose renal",
+        level:"Médio",
+        stem:`Paciente de 64 anos com edema, síndrome nefrótica e histórico de perda de peso, macroglossia e equimoses fáceis. Qual etiologia renal é sugestiva e que investigação complementa o diagnóstico?`,
+        options:[
+          {t:"Amiloidose (ex.: AL); solicitar pesquisa de proteína monoclonal (eletroforese/imunofixação, cadeias leves livres) e confirmar com biópsia (Congo red).", why:"Clínica sistêmica + nefrótica aponta amiloidose; diagnóstico é histológico."},
+          {t:"Lesão mínima; iniciar prednisona e não investigar mais.", why:"Amiloidose é sistêmica e não se comporta como MCD típica."},
+          {t:"IgA; dosar complemento baixo.", why:"IgA não dá macroglossia como clássico, e complemento costuma ser normal."},
+          {t:"PSGN; dosar ASLO.", why:"Perfil não é nefrítico pós-infecção."},
+        ],
+        correctTextStartsWith:"Amiloidose (ex.: AL)",
+        lesson:{
+          title:"Amiloidose: síndrome nefrótica + sinais sistêmicos",
+          bullets:[
+            "Pistas: macroglossia, púrpura, perda ponderal, IC/neuropatia.",
+            "Nefrótica pode ser pesada.",
+            "Confirmar com biópsia (Congo red) e tipar (AL vs AA etc.)."
+          ],
+          treatment:[
+            "Tratar causa (hematologia/reumato), suporte renal e risco trombótico.",
+          ],
+          exams:[
+            "Eletroforese/imunofixação, cadeias leves livres, biópsia (rim ou tecido acessível)."
+          ]
+        }
+      },
+
+      {
+        id:"NEPHR_VS_NEPH1",
+        topic:"Diferenciação nefrítica vs nefrótica",
+        level:"Fácil",
+        stem:`Qual conjunto de achados aponta mais para síndrome NEFRÍTICA do que NEFRÓTICA?`,
+        options:[
+          {t:"Hematúria com hemácias dismórficas + cilindros hemáticos + HAS/oligúria.", why:"Isso é o coração da nefrítica."},
+          {t:"Proteinúria &gt;3,5 g/dia + hipoalbuminemia + hiperlipidemia.", why:"Isso é nefrótica."},
+          {t:"Edema generalizado com albumina muito baixa e lipidúria.", why:"Nefrótica."},
+          {t:"Maior risco de trombose com albumina muito baixa.", why:"Isso é mais típico na nefrótica."},
+        ],
+        correctTextStartsWith:"Hematúria com hemácias dismórficas",
+        lesson:{
+          title:"Triagem: nefrítica x nefrótica",
+          bullets:[
+            "Nefrítica = sangue e inflamação (cilindro hemático, hemácias dismórficas) + TFG pode cair.",
+            "Nefrótica = perda de proteína (edema, hipoalbuminemia, lipidúria, trombose)."
+          ],
+          treatment:[
+            "Nefrítica: suporte + investigar causa (complemento, sorologias, autoanticorpos).",
+            "Nefrótica: suporte (IECA/BRA, diurético) + investigar causa (muitas vezes biópsia no adulto)."
+          ],
+          exams:["EAS com sedimento é o melhor começo."]
+        }
+      }
+    ];
+
+    // ========= state =========
+    let pool = [];
+    let idx = 0;
+    let answered = {}; // id -> { chosenKey, correct, revealed }
+    let stats = { ok:0, bad:0 };
+
+    // ========= build filters =========
+    const topics = ["Todos"].concat(uniq(BANK.map(q=>q.topic)).sort((a,b)=>a.localeCompare(b)));
+    function fillFilters(){
+      const sel = $("filterTopic");
+      sel.innerHTML = "";
+      topics.forEach(t=>{
+        const op=document.createElement("option");
+        op.value=t; op.textContent=t;
+        sel.appendChild(op);
+      });
+    }
+    fillFilters();
+
+    function applyFilters(){
+      const t = $("filterTopic").value;
+      const s = $("searchBox").value.trim().toLowerCase();
+      pool = BANK.filter(q=>{
+        const inTopic = (t==="Todos") || (q.topic===t);
+        const inSearch = !s || (q.stem.toLowerCase().includes(s) ||
+          q.options.some(o=>o.t.toLowerCase().includes(s)) ||
+          (q.lesson?.title||"").toLowerCase().includes(s) ||
+          (q.lesson?.bullets||[]).join(" ").toLowerCase().includes(s)
+        );
+        return inTopic && inSearch;
+      });
+
+      if($("shuffleToggle").checked){
+        pool = shuffle(pool);
+      }else{
+        // ordem estável: por tópico e id
+        pool = pool.slice().sort((a,b)=>
+          (a.topic.localeCompare(b.topic) || a.id.localeCompare(b.id))
+        );
+      }
+      idx = clamp(idx, 0, Math.max(0,pool.length-1));
+      render();
+      updateKPIs();
+    }
+
+    $("filterTopic").addEventListener("change", ()=>{ idx=0; applyFilters(); });
+    $("searchBox").addEventListener("input", ()=>{ idx=0; applyFilters(); });
+    $("shuffleToggle").addEventListener("change", ()=>{ idx=0; applyFilters(); });
+
+    // ========= render =========
+    function render(){
+      const total = pool.length;
+      if(total===0){
+        $("qtitle").textContent = "Nenhuma questão com esse filtro 😅";
+        $("qstem").textContent = "Tenta limpar a busca ou trocar o tema.";
+        $("optlist").innerHTML = "";
+        $("feedback").classList.add("hide");
+        $("bar").style.width = "0%";
+        $("kpiQ").textContent = "0/0";
+        return;
+      }
+
+      const q = pool[idx];
+      const n = idx + 1;
+
+      $("qtitle").textContent = `Q${n} • ${q.topic} • nível: ${q.level}`;
+      $("qstem").textContent = q.stem;
+
+      // Build options with shuffle so letter distribution is naturally random per render.
+      const baseOpts = q.options.map((o,i)=>({ key:i, text:o.t, why:o.why }));
+      const opts = shuffle(baseOpts);
+
+      // determine correct by matching text prefix (robust to shuffle)
+      const correctIdx = opts.findIndex(o => o.text.startsWith(q.correctTextStartsWith));
+      const letters = ["A","B","C","D","E","F"];
+
+      $("optlist").innerHTML = "";
+      opts.forEach((o,i)=>{
+        const div = document.createElement("div");
+        div.className = "opt";
+        div.setAttribute("role","button");
+        div.tabIndex = 0;
+        div.dataset.qid = q.id;
+        div.dataset.key = o.key; // original key
+        div.dataset.isCorrect = (i===correctIdx) ? "1" : "0";
+        div.innerHTML = `
+          <div class="letter">${letters[i]}</div>
+          <div class="txt">${o.text}</div>
+        `;
+        div.addEventListener("click", ()=>choose(q, opts, correctIdx, i));
+        div.addEventListener("keydown", (ev)=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); choose(q, opts, correctIdx, i); }});
+        $("optlist").appendChild(div);
+      });
+
+      // restore answered state if exists
+      $("feedback").classList.add("hide");
+      const st = answered[q.id];
+      if(st){
+        lockAndShow(q, opts, correctIdx, st.chosenIndex, st.revealed);
+      }
+
+      // progress + nav buttons
+      $("bar").style.width = `${pct(n, total)}%`;
+      $("btnPrev").disabled = idx<=0;
+      $("btnNext").disabled = idx>=total-1;
+      $("kpiQ").textContent = `${n}/${total}`;
+    }
+
+    function choose(q, opts, correctIdx, chosenIndex){
+      const st = answered[q.id];
+      if(st && st.locked) return; // already answered
+
+      const correct = (chosenIndex===correctIdx);
+      answered[q.id] = { chosenIndex, correct, locked:true, revealed:true };
+
+      if(correct) stats.ok++; else stats.bad++;
+      lockAndShow(q, opts, correctIdx, chosenIndex, true);
+      updateKPIs();
+    }
+
+    function lockAndShow(q, opts, correctIdx, chosenIndex, revealed){
+      const nodes = Array.from(document.querySelectorAll(".opt"));
+      nodes.forEach((n,i)=>{
+        n.classList.add("disabled");
+        if(i===correctIdx) n.classList.add("correct");
+        if(i===chosenIndex && i!==correctIdx) n.classList.add("wrong");
+      });
+
+      const st = answered[q.id] || { correct:false };
+      const fb = $("feedback");
+      fb.classList.remove("hide");
+
+      if(!revealed){
+        fb.innerHTML = `<div class="big"><span class="dot"></span> Gabarito oculto nesta rodada.</div>
+                        <div class="mini">Use o botão <b>“Mostrar gabarito”</b> se quiser revelar.</div>`;
+        return;
+      }
+
+      // Build the mini-lesson
+      const ok = st.correct;
+      const dotClass = ok ? "ok" : "bad";
+      const title = ok ? "Acertou! Agora segura a mini-aula 👇" : "Errou — e é aqui que você aprende de verdade 👇";
+
+      const L = q.lesson || {};
+      const bullets = (L.bullets||[]).map(x=>`<li>${x}</li>`).join("");
+      const tx = (L.treatment||[]).map(x=>`<li>${x}</li>`).join("");
+      const ex = (L.exams||[]).map(x=>`<li>${x}</li>`).join("");
+
+      // explanations for distractors (why wrong)
+      const letters = ["A","B","C","D","E","F"];
+      const whyList = opts.map((o,i)=>{
+        const isC = (i===correctIdx);
+        const label = `${letters[i]}${isC ? " (correta)" : ""}`;
+        const why = (o.why||"");
+        return `<li><b>${label}:</b> ${why}</li>`;
+      }).join("");
+
+      fb.innerHTML = `
+        <div class="big"><span class="dot ${dotClass}"></span> ${title}</div>
+
+        <div class="mini">
+          <b>${L.title || "Resumo do tópico"}</b>
+          <ul>${bullets}</ul>
+        </div>
+
+        <div class="mini">
+          <b>Exames (o que pedir e por quê)</b>
+          <ul>${ex || "<li>EAS + sedimento, proteinúria quantificada, creatinina/eTFG, complemento e painel imune conforme suspeita.</li>"}</ul>
+        </div>
+
+        <div class="mini">
+          <b>Conduta / tratamento (padrão de prova + suporte)</b>
+          <ul>${tx || "<li>Controle PA, IECA/BRA se proteinúria, diurético para edema, evitar nefrotóxicos e encaminhar para nefro conforme gravidade.</li>"}</ul>
+        </div>
+
+        <div class="mini">
+          <b>Por que as alternativas estão certas/erradas</b>
+          <ul>${whyList}</ul>
+        </div>
+
+        <div class="ref">
+          <b>Nota de segurança:</b> doses e esquemas variam por protocolo e paciente. Em vida real, isso é “guia de raciocínio”, não prescrição automática.
+        </div>
+      `;
+    }
+
+    function updateKPIs(){
+      const totalAnswered = stats.ok + stats.bad;
+      $("kpiOk").textContent = stats.ok;
+      $("kpiBad").textContent = stats.bad;
+      $("kpiScore").textContent = `${pct(stats.ok, totalAnswered)}%`;
+    }
+
+    // ========= controls =========
+    $("btnStart").onclick = ()=>{
+      // reset only the run (keep filters)
+      idx = 0;
+      answered = {};
+      stats = { ok:0, bad:0 };
+      applyFilters();
+      updateKPIs();
+    };
+    $("btnPrev").onclick = ()=>{ idx = clamp(idx-1,0,pool.length-1); render(); };
+    $("btnNext").onclick = ()=>{ idx = clamp(idx+1,0,pool.length-1); render(); };
+
+    $("btnReveal").onclick = ()=>{
+      if(pool.length===0) return;
+      const q = pool[idx];
+      const st = answered[q.id];
+      if(!st){
+        // if not answered yet, reveal = show correct without counting
+        // we do it by marking as locked but not changing stats
+        // Re-render then mark revealed
+        render();
+        // mark revealed without score changes
+        const optNodes = Array.from(document.querySelectorAll(".opt"));
+        // find correct node
+        const correctNodeIndex = optNodes.findIndex(n=>n.dataset.isCorrect==="1");
+        if(correctNodeIndex>=0){
+          answered[q.id] = { chosenIndex: correctNodeIndex, correct:true, locked:true, revealed:true, revealedOnly:true };
+          lockAndShow(q, [], correctNodeIndex, correctNodeIndex, true);
+        }
+      }else{
+        st.revealed = true;
+        // re-render to ensure feedback shows
+        render();
+      }
+    };
+
+    $("btnResetStats").onclick = ()=>{
+      stats = { ok:0, bad:0 };
+      answered = {};
+      idx = 0;
+      render();
+      updateKPIs();
+    };
+
+    // ========= init =========
+    // default pool: all, stable order
+    applyFilters();
+    updateKPIs();
+
+    // time
+    const d = new Date();
+    $("now").textContent = d.toLocaleString("pt-BR");
+
+    // Start in Aula, but user can go quiz quickly
+    // (no auto-jump)
+  </script>
+</body>
+</html>
